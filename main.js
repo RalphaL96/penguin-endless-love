@@ -221,17 +221,15 @@ function finishLabel(lang = state.lang) {
 // ---------- size reference scenes ----------
 // Each size is shown next to an everyday object, drawn at true scale.
 // k = px per cm inside a 320×180 viewBox; G = the surface the piece stands on.
-function penguinPath(cx, h, g) {
-  if (COLLECTION === 'summer') { // resting body: h is the LENGTH here
-    const w = h / 2, top = h * 0.62;
-    return `M${cx - w} ${g} C${cx - w} ${g - top * 0.35} ${cx - w * 0.1} ${g - top * 0.45} ${cx + w * 0.5} ${g - top * 0.85}` +
-      ` C${cx + w * 0.7} ${g - top} ${cx + w} ${g - top * 0.7} ${cx + w * 0.8} ${g} Z`;
-  }
-  const w = h * 0.2;
-  return `M${cx} ${g - h} C${cx + w * 1.1} ${g - h} ${cx + w * 1.5} ${g - h * 0.45} ${cx + w * 0.95} ${g}` +
-    ` L${cx - w * 0.95} ${g} C${cx - w * 1.5} ${g - h * 0.45} ${cx - w * 1.1} ${g - h} ${cx} ${g - h} Z`;
-}
-const penguinTop = (h) => h * (COLLECTION === 'summer' ? 0.62 : 1);
+// Profile silhouettes traced from the sculpture's own 3D models, in unit space:
+// origin at the base centre, y up is negative. Standing: 1 = height. Resting: 1 = length.
+const SILHOUETTE = {
+  stand: { d: 'M-0.115 -1.000 L-0.118 -0.997 L-0.116 -0.993 L-0.083 -0.976 L-0.064 -0.963 L-0.052 -0.951 L-0.039 -0.927 L-0.038 -0.904 L-0.044 -0.878 L-0.056 -0.849 L-0.112 -0.740 L-0.137 -0.674 L-0.146 -0.641 L-0.157 -0.592 L-0.167 -0.526 L-0.173 -0.465 L-0.174 -0.379 L-0.169 -0.325 L-0.160 -0.275 L-0.140 -0.208 L-0.127 -0.171 L-0.106 -0.136 L-0.085 -0.108 L-0.056 -0.078 L-0.048 -0.066 L-0.048 -0.061 L-0.052 -0.053 L-0.067 -0.042 L-0.094 -0.033 L-0.170 -0.020 L-0.180 -0.013 L-0.180 -0.004 L-0.171 -0.001 L-0.142 0.000 L0.022 -0.002 L0.025 -0.007 L0.033 -0.047 L0.037 -0.054 L0.042 -0.056 L0.061 -0.047 L0.076 -0.028 L0.093 -0.011 L0.105 -0.003 L0.121 0.000 L0.173 -0.001 L0.180 -0.005 L0.180 -0.012 L0.156 -0.024 L0.140 -0.036 L0.131 -0.047 L0.125 -0.059 L0.122 -0.077 L0.122 -0.104 L0.141 -0.192 L0.156 -0.284 L0.163 -0.357 L0.167 -0.431 L0.167 -0.507 L0.161 -0.600 L0.151 -0.656 L0.142 -0.697 L0.126 -0.747 L0.103 -0.802 L0.090 -0.838 L0.081 -0.874 L0.070 -0.940 L0.066 -0.953 L0.058 -0.965 L0.043 -0.979 L0.030 -0.985 L-0.000 -0.985 L-0.021 -0.981 L-0.035 -0.981 L-0.054 -0.985 L-0.090 -0.999Z', top: 1 },
+  rest:  { d: 'M-0.491 -0.565 L-0.500 -0.540 L-0.500 -0.516 L-0.492 -0.465 L-0.485 -0.350 L-0.475 -0.293 L-0.464 -0.260 L-0.427 -0.184 L-0.366 -0.093 L-0.353 -0.077 L-0.333 -0.057 L-0.330 -0.024 L-0.337 0.000 L0.375 0.000 L0.426 -0.005 L0.458 -0.003 L0.464 -0.008 L0.463 -0.015 L0.458 -0.020 L0.400 -0.049 L0.399 -0.053 L0.416 -0.081 L0.469 -0.181 L0.492 -0.214 L0.500 -0.232 L0.499 -0.239 L0.490 -0.246 L0.482 -0.245 L0.469 -0.237 L0.456 -0.225 L0.425 -0.186 L0.408 -0.169 L0.395 -0.158 L0.372 -0.151 L0.349 -0.152 L0.322 -0.164 L0.231 -0.237 L0.204 -0.255 L0.168 -0.273 L0.110 -0.293 L-0.007 -0.325 L-0.075 -0.347 L-0.155 -0.367 L-0.276 -0.414 L-0.302 -0.427 L-0.323 -0.444 L-0.362 -0.499 L-0.380 -0.537 L-0.381 -0.556 L-0.379 -0.565 L-0.367 -0.594 L-0.347 -0.619 L-0.322 -0.646 L-0.323 -0.650 L-0.334 -0.649 L-0.351 -0.642 L-0.367 -0.631 L-0.392 -0.608 L-0.406 -0.601 L-0.447 -0.592 L-0.472 -0.584Z', top: 0.650 },
+};
+const SIL = SILHOUETTE[COLLECTION === 'summer' ? 'rest' : 'stand'];
+const penguinShape = (cx, h, g) => `<path class="scale-penguin" transform="translate(${cx} ${g}) scale(${h})" d="${SIL.d}"/>`;
+const penguinTop = (h) => h * SIL.top;
 
 const SCENES = {
   // 14 cm: on a dining table, next to a 26 cm vase with stems
@@ -295,7 +293,7 @@ function renderScale() {
   const svg = $('#scaleSvg');
   const paint = () => {
     svg.innerHTML = `<line class="scale-ground" x1="0" y1="${g}" x2="320" y2="${g}"/>` + sc.draw(k, g) +
-      `<path class="scale-penguin" d="${penguinPath(px, h, g)}"/>` +
+      penguinShape(px, h, g) +
       `<text class="scale-label scale-label-piece" x="${px}" y="${g - penguinTop(h) - 7}" text-anchor="middle">${state.size} cm</text>`;
   };
   $('#scaleCaption').textContent = t(`scale.${state.size}`);
