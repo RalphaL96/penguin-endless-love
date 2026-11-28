@@ -220,12 +220,21 @@ section { padding-block: clamp(80px, 12vw, 160px); padding-inline: var(--gutter)
 .plinth-words { font-family: var(--display); font-style: italic; font-size: var(--step-2); color: var(--stone); line-height: 1.2; overflow-wrap: anywhere; }
 .plinth-words.is-example { color: var(--stone-deep); }
 .plinth-line { color: var(--mist); font-size: var(--step--1); }
-.scale { margin: 0; display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 16px; align-items: center; border-top: 1px solid var(--ice-line); padding-top: 16px; }
-.scale-svg { width: 160px; height: auto; overflow: visible; }
+.scale { margin: 4px 0 0; display: grid; gap: 10px; }
+.scale-svg {
+  width: 100%; max-width: 440px; height: auto; display: block;
+  background: linear-gradient(180deg, transparent 0%, var(--night-2) 100%); border-radius: 18px;
+  transition: opacity .18s ease;
+}
+.scale-svg.is-swapping { opacity: 0; }
 .scale-ground { stroke: var(--ice-line); stroke-width: 1; }
-.scale-person { fill: var(--ice-line); }
-.scale-penguin path { fill: var(--stone); transition: d .4s; }
+.scale-svg .sc-obj { fill: var(--ice-line); }
+.scale-svg .sc-line { fill: none; stroke: var(--ice-line); stroke-width: 1.4; stroke-linecap: round; }
+.scale-svg .sc-cut { stroke: var(--night-2); stroke-width: 1.2; }
+.scale-svg .sc-cut-dot { fill: var(--night-2); }
+.scale-penguin { fill: var(--stone); }
 .scale-label { fill: var(--mist); font: 500 11px var(--body); }
+.scale-label-piece { fill: var(--stone); }
 .scale figcaption { color: var(--mist); font-size: var(--step--1); }
 
 .choices { display: grid; gap: 36px; min-width: 0; }
@@ -310,7 +319,6 @@ section { padding-block: clamp(80px, 12vw, 160px); padding-inline: var(--gutter)
   }
   .plinth { order: 2; }
   .choices { order: 3; }
-  .scale { order: 4; }
 }
 
 /* ---------- awakening ---------- */

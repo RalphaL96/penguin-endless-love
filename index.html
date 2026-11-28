@@ -104,21 +104,6 @@
           <p class="plinth-words" id="plinthWords" aria-live="polite"></p>
           <p class="plinth-line" id="plinthLine"></p>
         </div>
-        <figure class="scale">
-          <svg viewBox="0 0 240 120" role="img" aria-labelledby="scaleCaption" class="scale-svg">
-            <line x1="8" y1="110" x2="232" y2="110" class="scale-ground"/>
-            <g class="scale-person">
-              <circle cx="70" cy="22" r="8"/>
-              <path d="M58 34 h24 l5 40 h-7 l-2 36 h-7 l-1-30 h-2 l-1 30 h-7 l-2-36 h-7 z"/>
-            </g>
-            <text x="70" y="10" class="scale-label" id="scalePersonLabel" text-anchor="middle">1,75 m</text>
-            <g id="scalePenguin" class="scale-penguin">
-              <path id="scalePenguinPath" d=""/>
-            </g>
-            <text id="scalePenguinLabel" x="160" y="100" class="scale-label" text-anchor="middle">48 cm</text>
-          </svg>
-          <figcaption id="scaleCaption" data-i18n="scale.caption">Altura frente a una persona de 1,75 m</figcaption>
-        </figure>
       </div>
 
       <form class="choices" id="configForm" novalidate>
@@ -137,6 +122,10 @@
           <legend data-i18n="q.size">¿Dónde va a vivir?</legend>
           <div class="sizes" id="sizeOptions"></div>
           <p class="help" id="sizeNote" data-i18n="size.note"></p>
+          <figure class="scale" id="scaleScene">
+            <svg viewBox="0 0 320 180" role="img" aria-labelledby="scaleCaption" class="scale-svg" id="scaleSvg"></svg>
+            <figcaption id="scaleCaption"></figcaption>
+          </figure>
         </fieldset>
 
         <fieldset class="choice">
